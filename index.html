@@ -39,6 +39,14 @@ h1,h2,h3,p{margin:0}a{color:inherit}
 .snow{animation:snow 2.4s linear infinite}@keyframes snow{0%{transform:translateY(-10px);opacity:0}20%{opacity:.9}100%{transform:translateY(46px);opacity:0}}
 .wave{animation:wave 1.4s ease-out infinite;opacity:0}@keyframes wave{0%{transform:translateY(4px);opacity:0}40%{opacity:.9}100%{transform:translateY(-16px);opacity:0}}
 .flick{animation:flick 2.2s steps(1) infinite}@keyframes flick{0%,100%{opacity:1}12%{opacity:.82}14%{opacity:1}57%{opacity:.86}59%{opacity:1}}
+/* Univers Prestige (coupe) et Nuit (plan) */
+.beam{animation:beam 2.6s ease-in-out infinite}@keyframes beam{0%,100%{opacity:.14}50%{opacity:.3}}
+.wipe.fixb{transform-box:fill-box;transform-origin:0 50%;animation-name:wipe}@keyframes wipe{0%,40%{opacity:1;transform:scaleX(0)}48%,91%{opacity:1;transform:scaleX(1)}97%,100%{opacity:0;transform:scaleX(1)}}
+.w-menu2 .act{animation:mn2 2.4s cubic-bezier(.6,0,.2,1) infinite}@keyframes mn2{0%,100%{transform:translate(14px,8px)}45%,70%{transform:none}}
+.w-menu2 .tor{animation:mn-t 2.4s ease-in-out infinite}
+.walk{offset-rotate:0deg;animation:walk 12s ease-in-out infinite}@keyframes walk{0%,4%{offset-distance:0%;opacity:0}8%{opacity:1}22%,84%{offset-distance:100%;opacity:1}94%{offset-distance:0%;opacity:1}100%{offset-distance:0%;opacity:0}}
+.busy{transform-box:fill-box;transform-origin:center;animation:busy 1.2s ease-in-out infinite}@keyframes busy{50%{transform:scale(1.12) rotate(6deg)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.8;transform:scale(1.15)}}
 /* Artisans : gestes du métier en boucle */
 .who .tor,.who .hd,.who .act,.who .shd{will-change:transform}
 .w-plomb .act{animation:pl-a 1.7s ease-in-out infinite}.w-plomb .tor{animation:pl-t 1.7s ease-in-out infinite}.w-plomb .hd{animation:pl-h 3.4s ease-in-out infinite}
@@ -261,6 +269,8 @@ option{color:#111}
 </style>
 
 <script src="scenes.js"></script>
+<script src="scenes2.js"></script>
+<script src="scenes3.js"></script>
 <script src="data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@12.43.0/dist/motion.js"></script>
 <script>
@@ -268,12 +278,12 @@ option{color:#111}
 const R=document.getElementById("root");
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const M=window.Motion||null, RM=matchMedia("(prefers-reduced-motion:reduce)").matches, ANIM=!!M&&!RM;
-const LAY=[["Clarté","Fond clair · le chantier se dessine trait par trait"],["Prestige","Blanc éditorial · la scène s'assemble pièce par pièce"],["Nuit","Graphite · le chantier se construit au défilement"]];
+const LAY=[["Clarté","Chantier en 3D isométrique qui se dessine trait par trait"],["Prestige","Coupe de maison au trait, façon dessin d'architecte"],["Nuit","Plan technique lumineux vu du dessus"]];
 const STEPS=[["Vous appelez","On écoute votre besoin et on vous propose un créneau."],["On se déplace","Sur place, on regarde, on mesure et on vous explique."],["Prix validé","Vous recevez un devis clair avant tout travail."],["C'est fait","Travail propre, garanti, chantier rendu net."]];
 const ARW='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 const CHK='<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 6.5 12 13 4.5"/></svg>';
 const icon=d=>`<svg class="ic" viewBox="0 0 46 46" aria-hidden="true"><path pathLength="1" d="${d}"/></svg>`;
-function scene(n){const s=SCENES[n.id](n.c);return {svg:`<svg class="scene" viewBox="0 0 600 470" role="img" aria-label="Illustration : chantier de ${E(n.metier.toLowerCase())}">${s.parts.sort((a,b)=>a.o-b.o).map(p=>`<g class="pt" data-dp="${p.dp}"><g class="in">${p.s}</g></g>`).join("")}<g class="lp">${s.loop}</g></svg>`,steps:s.steps}}
+function scene(n,l=1){const s=[SCENES,SCENES2,SCENES3][l-1][n.id](n.c),vb=l===1?"0 0 600 470":"0 0 600 420";return {svg:`<svg class="scene" viewBox="${vb}" role="img" aria-label="Illustration : chantier de ${E(n.metier.toLowerCase())}">${s.parts.sort((a,b)=>a.o-b.o).map(p=>`<g class="pt" data-dp="${p.dp}"><g class="in">${p.s}</g></g>`).join("")}<g class="lp">${s.loop}</g></svg>`,steps:s.steps}}
 const lines=t=>E(t).split(" ").map(w=>`<span class="ln"><span>${w}</span></span>`).join(" ");
 const chars=t=>{const ws=E(t).split(" "),L=ws.length;return ws.map((w,i)=>{const inner=[...w].map(ch=>`<span class="ch">${ch}</span>`).join("");return i===L-1?`<em class="wd">${inner}</em>`:`<span class="wd">${inner}</span>`}).join(" ")};
 const words=t=>{const ws=E(t).split(" "),L=ws.length;return ws.map((w,i)=>`<span class="wd${i>=L-2?" ac":""}">${w}</span>`).join(" ")};
@@ -402,7 +412,7 @@ function chrome(){
 function gallery(){
  document.title="Modèles de sites artisans";
  R.innerHTML=`<div class="gal"><div class="w"><h1>Modèles de sites pour artisans du bâtiment</h1><p class="in">${NICHES.length} métiers, trois styles chacun, chacun avec sa propre animation. Ouvre un modèle, puis copie son lien pour l'envoyer au prospect.</p>
- ${NICHES.map(n=>{const sv=scene(n).svg;return `<h2>${E(n.court)}</h2><div class="gg">${LAY.map(([nm,ds],i)=>`<a class="gc" href="#${n.id}-${i+1}"><div class="pv" style="background:${[n.c.bg1,"#ffffff","#0b0c0f"][i]}">${sv.replace('class="scene"','class="scene live"')}</div><div class="tx"><b>${E(n.metier)} · ${nm}</b><span>${ds}</span></div></a>`).join("")}</div>`}).join("")}</div></div>`;
+ ${NICHES.map(n=>`<h2>${E(n.court)}</h2><div class="gg">${LAY.map(([nm,ds],i)=>`<a class="gc" href="#${n.id}-${i+1}"><div class="pv" style="background:${[n.c.bg1,"#ffffff","#0b0c0f"][i]}">${scene(n,i+1).svg.replace('class="scene"','class="scene live"')}</div><div class="tx"><b>${E(n.metier)} · ${nm}</b><span>${ds}</span></div></a>`).join("")}</div>`).join("")}</div></div>`;
 }
 function personal(n0,P){
  const q=new URLSearchParams(location.search),cut=(x,m)=>String(x||"").trim().slice(0,m);
@@ -422,7 +432,7 @@ async function show(){
  st.setProperty("--p",n.c.p);st.setProperty("--a",n.c.a);const BG=[n.c.bg1,"#ffffff","#0b0c0f"][l-1];st.setProperty("--ink",l===3?"#eceef0":n.c.ink);st.setProperty("--bg",BG);
  document.body.style.background=BG;
  document.title=`${n.nom} · ${n.metier} à ${n.ville}`;
- const sc=scene(n);R.innerHTML=[L1,L2,L3][l-1](n,sc);scrollTo(0,0);
+ const sc=scene(n,l);R.innerHTML=[L1,L2,L3][l-1](n,sc);scrollTo(0,0);
  for(const f of R.querySelectorAll("form"))f.addEventListener("submit",e=>{e.preventDefault();f.querySelector(".ok").textContent="Merci ! Sur le site final, votre demande arrive directement chez l'artisan."});
  for(const a of R.querySelectorAll('a[href^="#"]'))a.addEventListener("click",e=>{const t=document.getElementById(a.getAttribute("href").slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:RM?"auto":"smooth"})}});
  R.firstElementChild.insertAdjacentHTML("afterbegin",'<div class="prog" aria-hidden="true"></div><button class="ring" type="button" aria-label="Revenir en haut"><svg viewBox="0 0 54 54" aria-hidden="true"><circle class="bgc" cx="27" cy="27" r="24"/><circle class="fgc" cx="27" cy="27" r="24" pathLength="1"/></svg><b>0%</b></button>');
