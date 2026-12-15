@@ -335,14 +335,18 @@ option{color:#111}
 .L3 .card3 .ic{width:50px;height:50px;stroke:var(--p);padding:10px;border-radius:14px;background:color-mix(in srgb,var(--p) 9%,transparent);box-sizing:content-box}
 .L3 .card3 h3{font-size:21px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px}.L3 .card3 p{opacity:.68;font-size:15.5px}
 .L3 .card3 a{margin-top:auto;padding-top:16px;font-weight:800;color:var(--p);text-decoration:none}
-.L3 .ba3{position:relative;max-width:900px;margin:0 auto;border-radius:28px;overflow:hidden;aspect-ratio:520/440;box-shadow:0 30px 60px rgba(20,22,28,.14);touch-action:none;user-select:none;cursor:ew-resize}
-.L3 .ba3 svg{position:absolute;inset:0;width:100%;height:100%}
-.L3 .ba3 .af{clip-path:inset(0 0 0 var(--cut,50%))}
-.L3 .ba3 .hd{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.25)}
-.L3 .ba3 .hd b{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.2);font-size:18px}
-.L3 .ba3 .lb{position:absolute;top:16px;padding:7px 14px;border-radius:999px;font-weight:800;font-size:13px;background:rgba(21,24,29,.82);color:#fff}
-.L3 .ba3 .lb.l{left:16px}.L3 .ba3 .lb.r{right:16px;background:var(--a);color:#15181d}
-.L3 .ba3 input{position:absolute;inset:0;opacity:0;cursor:ew-resize;width:100%;height:100%;margin:0}
+.L3 .ba3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;max-width:1040px;margin:0 auto}
+@media(max-width:760px){.L3 .ba3{grid-template-columns:minmax(0,1fr)}}
+.L3 .bap{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:520/440;background:#fff;box-shadow:0 20px 50px rgba(20,22,28,.1)}
+.L3 .bap svg{position:absolute;inset:0;width:100%;height:100%}
+.L3 .bap .lb{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;font-weight:800;font-size:14px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,22,28,.12)}
+.L3 .bap .lb i{width:10px;height:10px;border-radius:50%;background:#e5484d}
+.L3 .bap.af .lb i{background:#2fb86b}
+.L3 .bap .lb small{font-weight:600;opacity:.6;font-size:13px}
+.L3 .bap.af{clip-path:inset(0 100% 0 0 round 26px)}
+.L3 .ba3.in .bap.af{clip-path:inset(0 0 0 0 round 26px);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) .35s}
+.L3 .bar3{grid-column:1/-1;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-weight:700;font-size:15px;opacity:.75}
+.L3 .bar3 span{background:#fff;border-radius:999px;padding:9px 16px;box-shadow:0 4px 14px rgba(20,22,28,.05)}
 .st-prob .prob{animation:none!important;opacity:1!important}.st-prob .fix,.st-prob .fixb,.st-prob .arr{animation:none!important;opacity:0!important}.st-prob .strip{animation:none!important;transform:scaleY(0)!important}.st-prob .needle{animation:none!important;transform:rotate(-70deg)}.st-prob .tilt{animation:none!important;transform:rotate(-4deg)}
 .st-fix .prob{animation:none!important;opacity:0!important}.st-fix .fix,.st-fix .fixb{animation:none!important;opacity:1!important;transform:none!important}.st-fix .strip{animation:none!important;transform:scaleY(1)!important}.st-fix .needle{animation:none!important;transform:rotate(55deg)}.st-fix .tilt{animation:none!important;transform:none}.st-fix .shine{animation:none!important;opacity:0}
 .L3 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s}
@@ -441,7 +445,7 @@ function L3(n,sc){const ws=E(n.titres[2]).split(" "),last=ws.splice(-2).join(" "
 <div class="art3" data-t data-scene="pop">${sc.svg}<span class="tag"><i></i>En intervention</span></div></section>
 <div class="trust">${T.map(([t,d])=>`<div data-t><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</div>`).join("")}</div>
 <section class="sec3" id="services"><div class="h3"><small>Nos prestations</small><h2 data-t>Tout ce dont votre logement a besoin</h2><p data-t>${E(n.lead)}</p></div><div class="cards">${n.services.map(([h,p,d])=>`<article class="card3" data-t>${icon(d)}<h3>${E(h)}</h3><p>${E(p)}</p><a href="#devis">Demander un devis →</a></article>`).join("")}</div></section>
-<section class="sec3" id="avant-apres"><div class="h3"><small>Avant / après</small><h2 data-t>Faites glisser pour voir la différence</h2></div><div class="ba3" data-t data-ba>${sc.svg.replace('class="scene"','class="scene st-prob"')}<div class="af">${sc.svg.replace('class="scene"','class="scene st-fix"')}</div><span class="lb l">Avant</span><span class="lb r">Après</span><div class="hd"><b>⇆</b></div><input type="range" min="0" max="100" value="50" aria-label="Comparer avant et après"></div></section>
+<section class="sec3" id="avant-apres"><div class="h3"><small>Avant / après</small><h2 data-t>Le résultat parle de lui-même</h2></div><div class="ba3" data-ba><div class="bap" data-t>${sc.svg.replace('class="scene"','class="scene st-prob"')}<span class="lb"><i></i>Avant<small>· le constat</small></span></div><div class="bap af">${sc.svg.replace('class="scene"','class="scene st-fix"')}<span class="lb"><i></i>Après<small>· notre intervention</small></span></div><div class="bar3">${["Travail soigné","Chantier rendu propre","Garantie sur la prestation"].map(t=>`<span>✓ ${t}</span>`).join("")}</div></div></section>
 <section class="sec3" id="methode"><div class="h3"><small>Comment ça marche</small><h2 data-t>Trois étapes, aucune surprise</h2></div><div class="steps3">${[["Vous nous contactez","Par téléphone ou via le formulaire, on vous rappelle vite."],["Devis gratuit","On se déplace, on diagnostique et on vous remet un prix clair."],["Intervention","Travail soigné, chantier propre, garantie sur la prestation."]].map(([h,p],i)=>`<div data-t><b>${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join("")}</div></section>
 <section class="sec3" id="faq"><div class="h3"><small>Questions fréquentes</small><h2 data-t>Vos questions, nos réponses</h2></div><div class="faq">${F.map(([q,r])=>`<details data-t><summary>${q}</summary><p>${r}</p></details>`).join("")}</div></section>
 <section class="sec3" id="devis"><div class="end3" data-t><div><h2>Votre devis gratuit en 2 minutes</h2><p style="opacity:.7;margin-top:12px">Réponse sous 24 heures. Ou appelez directement le <a href="${telh(n)}" style="color:inherit"><b>${E(n.tel)}</b></a>.</p><div class="tags" id="zone">${n.towns.map(t=>`<span>${E(t)}</span>`).join("")}</div></div><form class="fm"><label>Nom<input required autocomplete="name"></label><label>Téléphone<input type="tel" required autocomplete="tel"></label><label>Besoin<select>${n.besoins.map(b=>`<option>${E(b)}</option>`).join("")}</select></label><label>Message<textarea></textarea></label><button class="cta" type="submit">Recevoir mon devis ${ARW}</button><p class="ok" role="status"></p></form></div></section>
@@ -513,7 +517,7 @@ function run(n,l){
   M.inView(ts,el=>{const sib=[...el.parentElement.children].filter(x=>x.hasAttribute("data-t")),i=Math.max(0,sib.indexOf(el));M.animate(el,{opacity:[0,1],y:[26,0]},{duration:.7,delay:.08*i,ease:[.2,.8,.2,1]})},{amount:.15});
   document.querySelectorAll(".ticks li").forEach((li,i)=>{const pth=li.querySelector("path");pth.style.animationDelay=(.6+i*.25)+"s"});
   [...svg.querySelectorAll(".pt .in")].forEach((g,i)=>M.animate(g,{opacity:[0,1],y:[24,0]},{duration:.7,delay:.3+i*.12,ease:[.2,.8,.2,1]}));
-  const ba=document.querySelector("[data-ba]");if(ba){M.inView(ba,()=>{M.animate(50,18,{duration:1.1,ease:"easeInOut",onUpdate:v=>ba.style.setProperty("--cut",v+"%")}).then(()=>M.animate(18,50,{duration:1,ease:"easeInOut",onUpdate:v=>{ba.style.setProperty("--cut",v+"%");ba.querySelector("input").value=v}}))},{amount:.5})}
+  const ba=document.querySelector("[data-ba]");if(ba)M.inView(ba,()=>ba.classList.add("in"),{amount:.35});
  }
 }
 
@@ -581,7 +585,6 @@ async function show(){
  if(l===3)site.insertAdjacentHTML("beforeend",`<nav class="dock" aria-label="Contact rapide"><a href="${telh(n)}">Appeler maintenant</a><a class="dk" href="#devis">Devis gratuit</a></nav>`);
  for(const a of site.querySelectorAll('.dock a.dk'))a.addEventListener("click",e=>{e.preventDefault();document.getElementById("devis").scrollIntoView({behavior:RM?"auto":"smooth"})});
  chrome(l);
- const ba=R.querySelector("[data-ba]");if(ba){const inp=ba.querySelector("input");inp.addEventListener("input",()=>ba.style.setProperty("--cut",inp.value+"%"))}
  run(n,l);
  story(n,l);
 }
@@ -601,7 +604,7 @@ function story(n,l){
   for(const a of loops()){if(a.effect.getTiming().duration===12000){a.currentTime=0;a.playbackRate=RATE}a.play()}
   step(0);T=[setTimeout(()=>step(1),.36*D),setTimeout(()=>step(2),.56*D),setTimeout(settle,END*D)]};
  host.querySelector(".replay").addEventListener("click",play);
- if(RM){settle();return}
+ if(RM){settle();R.querySelectorAll('[data-ba]').forEach(b=>b.classList.add('in'));return}
  play();
 }
 addEventListener("hashchange",()=>location.reload());
