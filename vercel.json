@@ -1,8 +1,9 @@
 {
   "cleanUrls": true,
+  "functions": { "api/p.js": { "includeFiles": "index.html" } },
   "rewrites": [
     { "source": "/d/:slug", "destination": "/" },
-    { "source": "/:slug((?:plombier|electricien|macon|peintre|menuisier)-[123])", "destination": "/" }
+    { "source": "/:m(plombier|electricien|macon|peintre|menuisier)-:s([123])", "destination": "/api/p?m=:m&s=:s" }
   ],
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }

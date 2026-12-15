@@ -1,0 +1,20 @@
+const fs = require("fs");
+const path = require("path");
+let TPL = null;
+const LBL = { plombier: "Plombier chauffagiste", electricien: "Électricien", macon: "Maçon", peintre: "Peintre en bâtiment", menuisier: "Menuisier" };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+module.exports = (req, res) => {
+  if (!TPL) TPL = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf8");
+  const u = new URL(req.url, "https://x");
+  const q = k => (u.searchParams.get(k) || "").slice(0, 80).trim();
+  const m = LBL[q("m")] || "Artisan du bâtiment";
+  const e = q("e"), v = q("v"), t = q("t");
+  const title = e ? `${e} · ${m}${v ? " à " + v : ""}` : `${m}${v ? " à " + v : ""}`;
+  const desc = `${m}${v ? " à " + v + " et alentours" : ""}. Devis gratuit${t ? " · " + t : ""}.`;
+  const head = `<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}"><meta property="og:type" content="website">`;
+  const html = TPL.replace(/<title>[^<]*<\/title>/, head).replace(/<meta name="claude:search"[^>]*>/, "");
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=86400");
+  res.setHeader("X-Robots-Tag", "noindex");
+  res.end(html);
+};
