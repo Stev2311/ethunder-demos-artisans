@@ -9,6 +9,7 @@
 - Aperçu du lien (WhatsApp) : « Site pour <nom de l'entreprise> », jamais « Modèles de sites artisans ».
 - Message WhatsApp : bonjour, constat (vu sur Google, pas de site), lien vers l'exemple à son nom,
   « Tout est modifiable selon vos envies : textes, couleurs, photos et services »,
-  « Si le site vous plaît, je peux le mettre en ligne dès cette semaine. »,
+  « Le tarif est de 400 € (négociable), et si le site vous plaît, je peux le mettre en ligne dès cette semaine. »,
+- Prix : toujours mentionner 400 € négociable dans chaque message de prospection.
   signature « Cordialement, Stèv De Souza ». Pas de « Répondez STOP » sur WhatsApp.
 - Prénom : « Stèv » (S-T-È-V, sans E final), nom « De Souza » (D majuscule).
