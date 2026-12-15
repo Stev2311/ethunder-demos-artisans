@@ -9,8 +9,8 @@ module.exports = (req, res) => {
   const q = k => (u.searchParams.get(k) || "").slice(0, 80).trim();
   const m = LBL[q("m")] || "Artisan du bâtiment";
   const e = q("e"), v = q("v"), t = q("t");
-  const title = e ? `${e} · ${m}${v ? " à " + v : ""}` : `${m}${v ? " à " + v : ""}`;
-  const desc = `${m}${v ? " à " + v + " et alentours" : ""}. Devis gratuit${t ? " · " + t : ""}.`;
+  const title = e ? `Site pour ${e}` : `Site pour votre entreprise`;
+  const desc = `${m}${v ? " à " + v : ""} · Exemple de site préparé pour vous`;
   const head = `<title>${esc(title)}</title><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta name="description" content="${esc(desc)}"><meta property="og:type" content="website">`;
   const html = TPL.replace(/<title>[^<]*<\/title>/, head).replace(/<meta name="claude:search"[^>]*>/, "");
   res.setHeader("Content-Type", "text/html; charset=utf-8");
